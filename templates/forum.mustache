@@ -38,6 +38,12 @@
     {{/has_error}}
 
     {{^has_error}}
+        {{#no_content_generated}}
+            <div class="alert alert-warning mt-2" role="alert">
+                {{{no_content_message}}}
+            </div>
+        {{/no_content_generated}}
+
         {{#discussions}}
             <div class="card mt-2">
                 <div class="card-header">

@@ -35,12 +35,13 @@ $string['enablecache'] = "Enable prompt cache";
 $string['apiurl'] = "Enter the API URL for your AI provider (local)";
 $string['apiurl:example'] = "http://localhost:11434/api/chat";
 $string['aimodel'] = "Enter the model for your AI provider";
-$string['aimodel:example'] = "gemma3:4b, gemini-2.0-flash, gpt-4o-mini, etc.";
+$string['aimodel:example'] = "Check with your AI provider to use the latest stable version available. Examples: gemma3:4b, gemini-2.5-flash-lite, dolphin3:8b.";
 
 $string['summarytype'] = "Summary type";
 $string['nquestions'] = "Number of questions";
 $string['summarytype:simple'] = "Simple";
 $string['summarytype:detailed'] = "Detailed";
+$string['summarytype:none'] = "None";
 $string['studentinvisible'] = " - hidden from students";  
 $string['resourcenotfound'] = "The specified resource could not be found.";  
 $string['resourcenotprocessable'] = "The content of the specified resource could not be processed.";
@@ -57,6 +58,7 @@ $string['quizz:correct'] = "Correct answer";
 $string['quizz:wrong'] = "Wrong answer";
 $string['studyscript:title'] = "Study guide";
 $string['mindmap:title'] = "Mind map";
+$string['nocontentgenerated'] = "No content was generated. Please check the block settings.";
 
 $string['prompt:simplesummary'] = 'Based on the content of the following lesson, write a simple summary of no more than 10 sentences, highlighting the main concepts addressed in an objective and clear manner for an undergraduate student. Return the summary in plain text, without formatting. Lesson content: {$a}';
 $string['prompt:detailedsummary'] = 'Based on the content of the following lesson, write a detailed summary of no more than 30 sentences, highlighting and explaining the main concepts addressed for an undergraduate student. Return the summary in plain text, without formatting. Lesson content: {$a}';

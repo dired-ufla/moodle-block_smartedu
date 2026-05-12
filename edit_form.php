@@ -44,6 +44,7 @@
         $options = array(
             'simple' => get_string('summarytype:simple', 'block_smartedu'),
             'detailed' => get_string('summarytype:detailed', 'block_smartedu'),
+            'none' => get_string('summarytype:none', 'block_smartedu'),
         );
         
         // Add a dropdown for selecting the summary type.

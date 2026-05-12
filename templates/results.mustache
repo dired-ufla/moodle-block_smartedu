@@ -46,14 +46,22 @@
 
     {{^has_error}}
 
-        <div class="card">
-            <div class="card-header">
-                <strong>{{resource_name}}</strong>
+        {{#has_summary}}
+            <div class="card">
+                <div class="card-header">
+                    <strong>{{resource_name}}</strong>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">{{{summary}}}</p>
+                </div>
             </div>
-            <div class="card-body">
-                <p class="card-text">{{{summary}}}</p>
+        {{/has_summary}}
+
+        {{#no_content_generated}}
+            <div class="alert alert-warning mt-2" role="alert">
+                {{{no_content_message}}}
             </div>
-        </div>
+        {{/no_content_generated}}
 
         {{#has_studyguide}}
             <div class="card mt-2">

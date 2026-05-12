@@ -40,6 +40,11 @@ $questions_number = required_param('nquestions', PARAM_INT);
 $generatestudyguide = required_param('generatestudyguide', PARAM_INT);
 $generatemindmap = required_param('generatemindmap', PARAM_INT);
 
+$validsummarytypes = ['simple', 'detailed', 'none'];
+if (!in_array($summary_type, $validsummarytypes, true)) {
+    $summary_type = 'simple';
+}
+
 if ($resourcetype != 'resource' && $resourcetype != 'url') {
     throw new \Exception(get_string('resourcenotfound', 'block_smartedu'));
 }
@@ -74,7 +79,15 @@ $PAGE->set_heading($course->fullname); // Define o título do cabeçalho como o 
 
 $has_error = false;
 $error_message = '';
-$data_template = [];
+$data_template = [
+    'has_summary' => false,
+    'summary' => '',
+    'has_studyguide' => false,
+    'study_script' => '',
+    'has_mindmap' => false,
+    'has_questions' => false,
+    'questions' => [],
+];
 
 try {
     $class_title = '';
@@ -133,67 +146,95 @@ try {
 
     $cg = new content_generator($ai_provider, $ai_model, $api_url, $api_key, $enablecache);
 
-    // Generate summary.
-    $prompt = '';
-    if ($summary_type == 'detailed') {
-        $prompt = get_string('prompt:detailedsummary', 'block_smartedu', $content);
-    } else {
-        $prompt = get_string('prompt:simplesummary', 'block_smartedu', $content);
+    // Generate summary when enabled by summary type.
+    if ($summary_type !== 'none') {
+        if ($summary_type == 'detailed') {
+            $prompt = get_string('prompt:detailedsummary', 'block_smartedu', $content);
+        } else {
+            $prompt = get_string('prompt:simplesummary', 'block_smartedu', $content);
+        }
+
+        $response = $cg->block_smartedu_generate($prompt);
+        $summary = trim((string)($response ?? ''));
+        if ($summary !== '') {
+            $data_template['summary'] = $summary;
+            $data_template['has_summary'] = true;
+        }
     }
-    $response = $cg->block_smartedu_generate($prompt);
-    $data_template['summary'] = $response ?? '';
 
     // Generate study script.
-    $data_template['has_studyguide'] = $generatestudyguide ? true: false;
     if ($generatestudyguide) {
         $prompt = get_string('prompt:studyscript', 'block_smartedu', $content);
         $response = $cg->block_smartedu_generate($prompt);
-        $response = preg_replace('/```html\s*(.*?)\s*```/s', '$1', $response);
-        $data_template['study_script_title'] = get_string('studyscript:title', 'block_smartedu');
-        $data_template['study_script'] = $response ?? '';
+        $response = preg_replace('/```html\s*(.*?)\s*```/s', '$1', (string)($response ?? ''));
+        $response = trim($response);
+        if ($response !== '') {
+            $data_template['study_script_title'] = get_string('studyscript:title', 'block_smartedu');
+            $data_template['study_script'] = $response;
+            $data_template['has_studyguide'] = true;
+        }
     }    
 
-    $data_template['has_mindmap'] = $generatemindmap ? true: false;
     if ($generatemindmap) {
         $prompt = get_string('prompt:mindmap', 'block_smartedu', $content);
         $response = $cg->block_smartedu_generate($prompt, true);
 
-        $data_template['mind_map_title'] = get_string('mindmap:title', 'block_smartedu');
-        $PAGE->requires->js_call_amd('block_smartedu/mindmap', 'init', [
-            'mindMapData' => $response,
-        ]);
+        $mindmapdata = trim((string)($response ?? ''));
+        if ($mindmapdata !== '') {
+            $data_template['mind_map_title'] = get_string('mindmap:title', 'block_smartedu');
+            $data_template['has_mindmap'] = true;
+            $PAGE->requires->js_call_amd('block_smartedu/mindmap', 'init', [
+                'mindMapData' => $mindmapdata,
+            ]);
+        }
     }
     
-    $data_template['has_questions'] = $questions_number > 0 ? true : false;
     if ($questions_number > 0) {
-        //$num_questions = isset($data->questions) ? count($data->questions) : 0;
         $params = [
             'numquestions' => $questions_number,
             'classcontent' => $content
         ];
 
         $prompt = get_string('prompt:quizz', 'block_smartedu', $params);
-        $response = $cg->block_smartedu_generate($prompt, true);       
+        $response = $cg->block_smartedu_generate($prompt, true);
 
-        $data = json_decode($response);
+        $data = json_decode((string)($response ?? ''));
 
+        if (json_last_error() === JSON_ERROR_NONE && !empty($data->questions) && is_array($data->questions)) {
+            foreach ($data->questions as $index => $question) {
+                if (empty($question->question) || empty($question->options) || empty($question->feedbacks) || empty($question->correct_option)) {
+                    continue;
+                }
 
-        $data_template['questions'] = [];
-        foreach ($data->questions as $index => $question) {
-            $data_template['questions'][] = [
-                'question_number' => $index + 1,
-                'question_text' => $question->question,
-                'option_a' => $question->options->A,
-                'option_b' => $question->options->B,
-                'option_c' => $question->options->C,
-                'option_d' => $question->options->D,
-                'feedback_a' => $question->feedbacks->A,
-                'feedback_b' => $question->feedbacks->B,
-                'feedback_c' => $question->feedbacks->C,
-                'feedback_d' => $question->feedbacks->D,
-                'correct_option' => $question->correct_option,
-            ];
+                $data_template['questions'][] = [
+                    'question_number' => $index + 1,
+                    'question_text' => $question->question,
+                    'option_a' => $question->options->A ?? '',
+                    'option_b' => $question->options->B ?? '',
+                    'option_c' => $question->options->C ?? '',
+                    'option_d' => $question->options->D ?? '',
+                    'feedback_a' => $question->feedbacks->A ?? '',
+                    'feedback_b' => $question->feedbacks->B ?? '',
+                    'feedback_c' => $question->feedbacks->C ?? '',
+                    'feedback_d' => $question->feedbacks->D ?? '',
+                    'correct_option' => $question->correct_option,
+                ];
+            }
+
+            if (!empty($data_template['questions'])) {
+                $data_template['has_questions'] = true;
+            }
         }
+    }
+
+    $hasanycontent = $data_template['has_summary']
+        || $data_template['has_studyguide']
+        || $data_template['has_mindmap']
+        || $data_template['has_questions'];
+
+    if (!$hasanycontent) {
+        $data_template['no_content_generated'] = true;
+        $data_template['no_content_message'] = get_string('nocontentgenerated', 'block_smartedu');
     }
 
 

@@ -35,13 +35,14 @@ $string['enablecache'] = "Habilitar caché de prompts";
 $string['apiurl'] = "Introduce la URL de la API de tu proveedor de IA (local)";
 $string['apiurl:example'] = "http://localhost:11434/api/chat";
 $string['aimodel'] = "Introduce el modelo de tu proveedor de IA";
-$string['aimodel:example'] = "gemma3:4b, gemini-2.0-flash, gpt-4o-mini, etc.";
+$string['aimodel:example'] = "Consulta a tu proveedor de IA para usar la version mas reciente y estable disponible. Ejemplos: gemma3:4b, gemini-2.5-flash-lite, dolphin3:8b.";
 
 
 $string['summarytype'] = "Tipo de resumen";
 $string['nquestions'] = "Número de preguntas";
 $string['summarytype:simple'] = "Simple";
 $string['summarytype:detailed'] = "Detallado";
+$string['summarytype:none'] = "Ninguno";
 $string['studentinvisible'] = " - oculto para los estudiantes";
 $string['resourcenotfound'] = "No se pudo encontrar el recurso especificado.";
 $string['resourcenotprocessable'] = "No se pudo procesar el contenido del recurso especificado.";
@@ -58,6 +59,7 @@ $string['quizz:correct'] = "Respuesta correcta";
 $string['quizz:wrong'] = "Respuesta incorrecta";
 $string['studyscript:title'] = "Guía de estudio";
 $string['mindmap:title'] = "Mapa mental";
+$string['nocontentgenerated'] = "No se generó ningún contenido. Revisa la configuración del bloque.";
 
 $string['prompt:simplesummary'] = 'Con base en el contenido de la clase a continuación, escribe un resumen simple de máximo 10 frases, destacando los principales conceptos abordados de forma objetiva y clara para un estudiante de grado. Devuelve el resumen en texto plano, sin formato. Contenido de la clase: {$a}';
 $string['prompt:detailedsummary'] = 'Con base en el contenido de la clase a continuación, escribe un resumen detallado de máximo 30 frases, destacando y explicando los principales conceptos abordados para un estudiante de grado. Devuelve el resumen en texto plano, sin formato. Contenido de la clase: {$a}';

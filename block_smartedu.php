@@ -67,6 +67,9 @@ class block_smartedu extends block_base {
 
         foreach ($resources as $item) {
             $summarytype = $this->config->summarytype == '' ? 'simple' : $this->config->summarytype;
+            if (!in_array($summarytype, ['simple', 'detailed', 'none'], true)) {
+                $summarytype = 'simple';
+            }
             $nquestions = $this->config->nquestions == '' ? 5 : $this->config->nquestions;
             $generatestudyguide = $this->config->generatestudyguide == '' ? 1 : $this->config->generatestudyguide;
             $generatemindmapp = $this->config->generatemindmap == '' ? 1 : $this->config->generatemindmap;

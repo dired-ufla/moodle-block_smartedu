@@ -24,8 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version = 2025081801;
+$plugin->version = 2025081802;
 $plugin->requires = 2020061500;
-$plugin->release = 'v.2.0.0';
+$plugin->release = 'v.2.1.0';
 $plugin->component = 'block_smartedu';
 $plugin->maturity = MATURITY_STABLE;

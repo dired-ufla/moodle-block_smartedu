@@ -34,7 +34,18 @@ $forumid = required_param('forumid', PARAM_INT);
 $forumtype = required_param('forumtype', PARAM_TEXT);
 $summary_type = required_param('summarytype', PARAM_TEXT);
 
+$validsummarytypes = ['simple', 'detailed', 'none'];
+if (!in_array($summary_type, $validsummarytypes, true)) {
+    $summary_type = 'simple';
+}
+
 try {
+
+    $data_template = [
+        'has_error' => false,
+        'discussions' => [],
+        'no_content_generated' => false,
+    ];
 
     // Retrieve the course module for the given resource ID.
     if (!$cm = get_coursemodule_from_id('forum', $forumid)) {
@@ -66,22 +77,34 @@ try {
     $api_url = get_config('block_smartedu', 'apiurl');
     $enablecache = get_config('block_smartedu', 'enablecache');
 
-    // Generate the prompt for the AI based on the summary type and number of questions.
-    $config = [
-        'summary_type' => $summary_type,
-    ];
+    if ($summary_type !== 'none') {
+        $cg = new content_generator($ai_provider, $ai_model, $api_url, $api_key, $enablecache);
 
-    $cg = new content_generator($ai_provider, $ai_model, $api_url, $api_key, $enablecache);
+        $prompt = get_string('prompt:forum', 'block_smartedu', $json_discussions);
+        $response = $cg->block_smartedu_generate($prompt, true);
 
-    $prompt = get_string('prompt:forum', 'block_smartedu', $json_discussions);
-    $response = $cg->block_smartedu_generate($prompt, true);
+        $data = json_decode((string)($response ?? ''));
 
-    $data = json_decode($response);
+        if (json_last_error() === JSON_ERROR_NONE && !empty($data->summaries) && is_array($data->summaries)) {
+            foreach ($data->summaries as $item) {
+                $name = trim((string)($item->name ?? ''));
+                $content = trim((string)($item->content ?? ''));
 
-    $data_template['has_error'] = false;
+                if ($name === '' || $content === '') {
+                    continue;
+                }
 
-    foreach ($data->summaries as $item) {
-        $data_template['discussions'][] = $item;
+                $data_template['discussions'][] = [
+                    'name' => $name,
+                    'content' => $content,
+                ];
+            }
+        }
+    }
+
+    if (empty($data_template['discussions'])) {
+        $data_template['no_content_generated'] = true;
+        $data_template['no_content_message'] = get_string('nocontentgenerated', 'block_smartedu');
     }
 
 

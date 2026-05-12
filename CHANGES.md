@@ -1,3 +1,10 @@
+v.2.1.0
+-------------
+- Add a new "None" option in summary type selection to disable AI summary generation
+- Keep "Simple" as the default summary type for backward compatibility
+- Show a warning message when no content is generated and instruct users to review block settings
+- Apply summary disable behavior to both resource/url and forum flows
+
 v.2.0.0
 -------------
 - Now the plugin works with local AI providers 
