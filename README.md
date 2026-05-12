@@ -61,7 +61,7 @@ The available settings are:
   *Default:* Empty
 
 - **Enter the model for your AI provider**  
-  Define the specific model you want to use (e.g., `gemini-2.0-flash`, `gpt-4o-mini`, `gemma3:4b`).  
+  You can define one model or multiple models from the same provider, separated by commas. SmartEdu will try models in order until one succeeds. Example: `gpt-4o-mini,gpt-4.1-mini,gpt-4.1`.  
   *Default:* Empty
 
 - **Enter the API URL for your AI provider (local)**  
@@ -71,6 +71,31 @@ The available settings are:
 
 - **Enable prompt cache**  
   When enabled, the plugin caches previous prompts to improve performance and
+
+### Model fallback (comma-separated models)
+
+SmartEdu supports model fallback using the **Enter the model for your AI provider** setting.
+
+How it works:
+
+1. Enter one or more model names separated by commas.
+2. SmartEdu splits the string into a list of models.
+3. It tries the first model in the list.
+4. If the first model fails, it tries the second, and so on.
+5. When one model succeeds, execution stops and SmartEdu returns the generated content.
+6. If all models fail, SmartEdu returns the standard provider error message.
+
+Important:
+
+- All models in the list must belong to the same provider selected in **Choose your AI provider**.
+- Put lower-cost models first and more expensive models later to optimize cost.
+- Check each provider's official documentation for the latest stable model names before configuring this field.
+
+Examples:
+
+- Google (Gemini): `gemini-2.5-flash-lite,gemini-2.5-flash,gemini-2.5-pro`
+- OpenAI: `gpt-4o-mini,gpt-4.1-mini,gpt-4.1`
+- Ollama: `gemma3:4b,phi4-mini,qwen2.5:7b`
 
 ## 📚 Using the Plugin
 

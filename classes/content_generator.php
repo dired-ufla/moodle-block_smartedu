@@ -30,6 +30,7 @@ class content_generator {
 
     private $ai_provider;
     private $ai_model;
+    private $ai_models;
     private $api_base_url;
     private $api_key;
     private $enable_cache;
@@ -37,10 +38,31 @@ class content_generator {
     // Generate a construct that receives the AI provider, AI model, API Base URL, API key and a Boolean to indicate if the cache is enabled.
     public function __construct($ai_provider, $ai_model, $api_base_url, $api_key, $enable_cache) {
         $this->ai_provider = $ai_provider;
-        $this->ai_model = $ai_model;
+        $this->ai_models = $this->block_smartedu_parse_ai_models($ai_model);
+        $this->ai_model = $this->ai_models[0] ?? '';
         $this->api_base_url = $api_base_url;
         $this->api_key = $api_key;
         $this->enable_cache = $enable_cache;
+    }
+
+    /**
+     * Parses a comma-separated list of AI models while preserving input order.
+     *
+     * @param string $ai_model The model string from plugin settings.
+     * @return array Normalized list of model names.
+     */
+    private function block_smartedu_parse_ai_models($ai_model) {
+        $raw_models = explode(',', (string) $ai_model);
+        $models = [];
+
+        foreach ($raw_models as $model) {
+            $normalized = trim($model);
+            if ($normalized !== '') {
+                $models[] = $normalized;
+            }
+        }
+
+        return $models;
     }
 
     /**
@@ -240,14 +262,29 @@ class content_generator {
         $this->ai_provider = strtolower($this->ai_provider);
 
         if (in_array( $this->ai_provider, $valid_ai_providers )) {
-            $method   = 'block_smartedu_generate_with_' . $this->ai_provider;
-            $response = $this->$method( $prompt, $format_json );
-                
-            if ($this->enable_cache and $response !== '') {
-                ai_cache::block_smartedu_store_response_in_cache($prompt, $response);
+            if (empty($this->ai_models)) {
+                error_log('No AI models configured for provider: ' . $this->ai_provider);
+                throw new \Exception(get_string('aiprovidererror', 'block_smartedu'));
             }
 
-            return $response;
+            $method   = 'block_smartedu_generate_with_' . $this->ai_provider;
+            foreach ($this->ai_models as $model) {
+                $this->ai_model = $model;
+
+                try {
+                    $response = $this->$method( $prompt, $format_json );
+
+                    if ($this->enable_cache and $response !== '') {
+                        ai_cache::block_smartedu_store_response_in_cache($prompt, $response);
+                    }
+
+                    return $response;
+                } catch (\Exception $e) {
+                    error_log('AI request failed for provider "' . $this->ai_provider . '" and model "' . $model . '": ' . $e->getMessage());
+                }
+            }
+
+            throw new \Exception(get_string('aiprovidererror', 'block_smartedu'));
         } else {
             error_log('AI provider not allowed');
             throw new \Exception(get_string('invalidaiprovider', 'block_smartedu'));

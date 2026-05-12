@@ -1,3 +1,11 @@
+v.2.2.0
+-------------
+- Add support for multiple AI models in the same setting using comma-separated values
+- Implement sequential model fallback per provider (tries first model, then next, until success)
+- Keep generic provider error message when all configured models fail
+- Update model field guidance with README link and usage recommendations
+- Document model fallback flow and examples in README (EN/PT-BR)
+
 v.2.1.0
 -------------
 - Add a new "None" option in summary type selection to disable AI summary generation

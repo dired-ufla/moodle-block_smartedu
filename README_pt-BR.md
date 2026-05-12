@@ -61,7 +61,7 @@ As configurações disponíveis são:
   *Padrão:* Vazio
 
 - **Informe o modelo do seu provedor de IA**  
-  Defina o modelo específico que deseja usar (por exemplo, `gemini-2.0-flash`, `gpt-4o-mini`, `gemma3:4b`).  
+  Você pode definir um modelo ou vários modelos do mesmo provedor, separados por vírgula. O SmartEdu tentará os modelos na ordem até que um funcione. Exemplo: `gpt-4o-mini,gpt-4.1-mini,gpt-4.1`.  
   *Padrão:* Vazio
 
 - **Informe a URL da API do seu provedor de IA (local)**  
@@ -71,6 +71,31 @@ As configurações disponíveis são:
 
 - **Habilitar cache de prompts**  
   Quando ativado, o plugin armazena em cache prompts anteriores para melhorar o desempenho.
+
+### Fallback de modelos (modelos separados por vírgula)
+
+O SmartEdu oferece suporte a fallback de modelos usando a configuração **Informe o modelo do seu provedor de IA**.
+
+Como funciona:
+
+1. Informe um ou mais nomes de modelos separados por vírgula.
+2. O SmartEdu divide a string em uma lista de modelos.
+3. Ele tenta o primeiro modelo da lista.
+4. Se o primeiro falhar, tenta o segundo, e assim por diante.
+5. Quando um modelo funciona, a execução é finalizada e o SmartEdu retorna o conteúdo gerado.
+6. Se todos os modelos falharem, o SmartEdu retorna a mensagem padrão de erro do provedor.
+
+Importante:
+
+- Todos os modelos da lista devem pertencer ao mesmo provedor selecionado em **Escolha seu provedor de IA**.
+- Coloque modelos de menor custo primeiro e modelos mais caros depois para otimizar custos.
+- Consulte a documentação oficial de cada provedor para usar os nomes mais recentes e estáveis antes de configurar este campo.
+
+Exemplos:
+
+- Google (Gemini): `gemini-2.5-flash-lite,gemini-2.5-flash,gemini-2.5-pro`
+- OpenAI: `gpt-4o-mini,gpt-4.1-mini,gpt-4.1`
+- Ollama: `gemma3:4b,phi4-mini,qwen2.5:7b`
 
 ## 📚 Usando o Plugin
 

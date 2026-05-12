@@ -35,7 +35,7 @@ $string['enablecache'] = "Habilitar cache de prompts";
 $string['apiurl'] = "Informe a URL da API do seu provedor de IA (local)";
 $string['apiurl:example'] = "http://localhost:11434/api/chat";
 $string['aimodel'] = "Informe o modelo do seu provedor de IA";
-$string['aimodel:example'] = "Consulte seu provedor de IA para usar a versão mais recente e estável no momento. Exemplos: gemma3:4b, gemini-2.5-flash-lite, dolphin3:8b.";
+$string['aimodel:example'] = "Você pode informar um ou mais modelos do mesmo provedor, separados por vírgula. Veja o <a href=\"https://github.com/dired-ufla/moodle-block_smartedu/blob/main/README.md#model-fallback-comma-separated-models\" target=\"_blank\">README</a> com exemplos e recomendações.";
 
 $string['summarytype'] = "Tipo de resumo";
 $string['nquestions'] = "Quantidade de questões";
