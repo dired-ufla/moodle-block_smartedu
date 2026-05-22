@@ -32,6 +32,7 @@ $string['noresources'] = 'No hay <a href="https://github.com/dired-ufla/moodle-b
 $string['aiprovider'] = "Elige tu proveedor de IA";
 $string['apikey'] = "Introduce la clave API de tu proveedor de IA";
 $string['enablecache'] = "Habilitar caché de prompts";
+$string['replycontentlanguage'] = "Responder en el idioma del contenido didáctico analizado.";
 $string['apiurl'] = "Introduce la URL de la API de tu proveedor de IA (local)";
 $string['apiurl:example'] = "http://localhost:11434/api/chat";
 $string['aimodel'] = "Introduce el modelo de tu proveedor de IA";
@@ -67,5 +68,7 @@ $string['prompt:studyscript'] = 'Con base en el contenido de la clase a continua
 $string['prompt:mindmap'] = 'Con base en el contenido de la clase a continuación, elabora un mapa mental de los principales conceptos de la clase. Devuelve el mapa mental en formato JSON que pueda ser leído correctamente por la biblioteca JavaScript MindElixir, según el siguiente ejemplo: {"nodeData": {"id": "root", "topic": "root", "children": [{"id": "sub1", "topic": "sub1", "children": [{"id": "sub2", "topic": "sub2"}]}]}}. Contenido de la clase: {$a}';
 $string['prompt:quizz'] = 'Con base en el contenido de la clase a continuación, elabora {$a->numquestions} preguntas de opción múltiple, con 4 alternativas (A, B, C, D), siendo solo una correcta. Para cada alternativa, proporciona una breve explicación de por qué es correcta o incorrecta, sin mencionar la palabra Correcta o Incorrecta antes de la explicación. Devuelve las preguntas en formato JSON, según el siguiente ejemplo: {"questions": [{"question": "Texto de la pregunta", "options": {"A": "Texto de la alternativa A", "B": "Texto de la alternativa B", "C": "Texto de la alternativa C", "D": "Texto de la alternativa D"}, "feedbacks": {"A": "Explicación de la alternativa A", "B": "Explicación de la alternativa B", "C": "Explicación de la alternativa C", "D": "Explicación de la alternativa D"}, "correct_option": "Letra de la alternativa correcta"}]}. Contenido de la clase: {$a->classcontent}';
 $string['prompt:forum'] = 'Con base en las discusiones de foro a continuación, escribe resúmenes simples de máximo 10 frases sobre el contenido de cada discusión. Devuelve los resúmenes en formato JSON, según el siguiente ejemplo: {"summaries": [{"name": "Título de la discusión del foro", "content": "Mensajes del foro relacionados con la discusión"}]}. Discusiones del foro: {$a}';
+$string['prompt:detectlanguage'] = 'Detecta el idioma predominante de la muestra de contenido de la lección a continuación. Devuelve solo JSON válido en este formato exacto: {"language": "Nombre del idioma detectado"}. No devuelvas markdown ni explicaciones. Muestra de contenido de la lección: {$a}';
+$string['prompt:replycontentlanguage'] = 'Responde completamente en {$a}.';
 
 $string['privacy:metadata'] = 'El bloque SmartEdu solo muestra datos existentes del curso.';

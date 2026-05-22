@@ -1,3 +1,10 @@
+v.2.3.0
+-------------
+- Add a new setting to force AI responses in the language of the analyzed lesson content
+- Detect predominant lesson language automatically before generating AI output
+- Apply language alignment to summaries, study guides, mind maps, quizzes, and forum summaries
+- Document the new language-response setting in README (EN/PT-BR)
+
 v.2.2.0
 -------------
 - Add support for multiple AI models in the same setting using comma-separated values

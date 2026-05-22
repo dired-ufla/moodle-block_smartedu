@@ -209,6 +209,12 @@ The available options include:
   
 - **Generate mind map**  
   When enabled, SmartEdu generates an **interactive mind map** from the resource.  
+
+- **Respond in the language of the analyzed lesson content**
+  When enabled, SmartEdu asks the AI to detect the language used in the analyzed content and answer entirely in that same language.
+  This applies to summaries, study guides, mind maps, quizzes (including questions, options, and feedback), and forum summaries.
+  This setting is useful when the Moodle interface is in one language (for example, English) but the lesson material is in another language (for example, Portuguese).
+  *Default:* Disabled
   
 ------------
 

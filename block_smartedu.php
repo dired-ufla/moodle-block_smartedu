@@ -73,12 +73,14 @@ class block_smartedu extends block_base {
             $nquestions = $this->config->nquestions == '' ? 5 : $this->config->nquestions;
             $generatestudyguide = $this->config->generatestudyguide == '' ? 1 : $this->config->generatestudyguide;
             $generatemindmapp = $this->config->generatemindmap == '' ? 1 : $this->config->generatemindmap;
+            $replycontentlanguage = $this->config->replycontentlanguage == '' ? 0 : $this->config->replycontentlanguage;
 
             if (strpos($item->type, 'forum_') === 0) {
                 $url = new moodle_url('/blocks/smartedu/forum.php', [
                     'forumid' => $item->id,
                     'forumtype' => $item->type,
                     'summarytype' => $summarytype,
+                    'replycontentlanguage' => $replycontentlanguage,
                 ]);
             } else if ($item->type === 'resource') {
                 $url = new moodle_url('/blocks/smartedu/results.php', [
@@ -88,6 +90,7 @@ class block_smartedu extends block_base {
                     'nquestions' => $nquestions,
                     'generatestudyguide' => $generatestudyguide,
                     'generatemindmap' => $generatemindmapp,
+                    'replycontentlanguage' => $replycontentlanguage,
                 ]);
             } else if ($item->type === 'url') {
                 $url = new moodle_url('/blocks/smartedu/results.php', [
@@ -97,6 +100,7 @@ class block_smartedu extends block_base {
                     'nquestions' => $nquestions,
                     'generatestudyguide' => $generatestudyguide,
                     'generatemindmap' => $generatemindmapp,
+                    'replycontentlanguage' => $replycontentlanguage,
                 ]);
             } 
 

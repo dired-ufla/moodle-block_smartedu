@@ -210,6 +210,12 @@ As opções disponíveis incluem:
 
 - **Gerar mapa mental**  
   Quando ativado, o SmartEdu gera um **mapa mental interativo** a partir do recurso.   
+
+- **Responder no idioma do conteúdo didático analisado**
+  Quando ativado, o SmartEdu orienta a IA a detectar o idioma presente no conteúdo analisado e responder integralmente nesse mesmo idioma.
+  Isso se aplica a resumos, roteiros de estudo, mapas mentais, questionários (incluindo perguntas, alternativas e feedbacks) e resumos de fórum.
+  Essa configuração é útil quando a interface do Moodle está em um idioma (por exemplo, inglês), mas o material didático está em outro (por exemplo, português).
+  *Padrão:* Desativado
   
 ------------
 

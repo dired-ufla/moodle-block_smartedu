@@ -78,5 +78,9 @@
         // Checkbox for enabling the feature generate mind map.
         $mform->addElement('advcheckbox', 'config_generatemindmap', get_string('generatemindmap', 'block_smartedu'));
         $mform->setDefault('config_generatemindmap', 1);
+
+        // Checkbox for enabling reply language based on analyzed lesson content.
+        $mform->addElement('advcheckbox', 'config_replycontentlanguage', get_string('replycontentlanguage', 'block_smartedu'));
+        $mform->setDefault('config_replycontentlanguage', 0);
     }
 }

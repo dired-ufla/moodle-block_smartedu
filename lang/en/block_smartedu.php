@@ -32,6 +32,7 @@ $string['noresources'] = 'No <a href="https://github.com/dired-ufla/moodle-block
 $string['aiprovider'] = "Choose your AI provider";
 $string['apikey'] = "Enter the API key for your AI provider";
 $string['enablecache'] = "Enable prompt cache";
+$string['replycontentlanguage'] = "Respond in the language of the analyzed lesson content.";
 $string['apiurl'] = "Enter the API URL for your AI provider (local)";
 $string['apiurl:example'] = "http://localhost:11434/api/chat";
 $string['aimodel'] = "Enter the model for your AI provider";
@@ -66,5 +67,7 @@ $string['prompt:studyscript'] = 'Based on the content of the following lesson, w
 $string['prompt:mindmap'] = 'Based on the content of the following lesson, develop a mind map of the main concepts of the lesson. Return the mind map in a JSON format that can be correctly read by the MindElixir JavaScript library, according to the following example: {"nodeData": {"id": "root", "topic": "root", "children": [{"id": "sub1", "topic": "sub1", "children": [{"id": "sub2", "topic": "sub2"}]}]}}. Lesson content: {$a}';
 $string['prompt:quizz'] = 'Based on the content of the following lesson, develop {$a->numquestions} multiple-choice questions, with 4 alternatives (A, B, C, D), with only one correct. For each alternative, provide a brief explanation of why it is correct or incorrect, without mentioning the word Correct or Incorrect before the explanation. Return the questions in JSON format, according to the following example: {"questions": [{"question": "Question text", "options": {"A": "Alternative A text", "B": "Alternative B text", "C": "Alternative C text", "D": "Alternative D text"}, "feedbacks": {"A": "Explanation of alternative A", "B": "Explanation of alternative B", "C": "Explanation of alternative C", "D": "Explanation of alternative D"}, "correct_option": "Letter of the correct alternative"}]}. Lesson content: {$a->classcontent}';
 $string['prompt:forum'] = 'Based on the following forum discussions, write simple summaries of no more than 10 sentences about the content of each discussion. Return the summaries in JSON format, according to the following example: {"summaries": [{"name": "Forum discussion title", "content": "Forum messages related to the discussion"}]}. Forum discussions: {$a}';
+$string['prompt:detectlanguage'] = 'Detect the predominant language of the lesson content sample below. Return only valid JSON in this exact format: {"language": "Detected language name"}. Do not return markdown or explanations. Lesson content sample: {$a}';
+$string['prompt:replycontentlanguage'] = 'Respond entirely in {$a}.';
 
 $string['privacy:metadata'] = 'The SmartEdu block only displays existing course data.';

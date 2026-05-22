@@ -46,6 +46,46 @@ class content_generator {
     }
 
     /**
+     * Detects the predominant language from lesson content.
+     *
+     * @param string $content Raw lesson content.
+     * @return string Detected language name, or empty string if detection fails.
+     */
+    public function block_smartedu_detect_language($content) {
+        $sample = trim((string)$content);
+        if ($sample === '') {
+            return '';
+        }
+
+        $sample = preg_replace('/\s+/', ' ', $sample);
+        $sample = \core_text::substr($sample, 0, 4000);
+
+        $prompt = get_string('prompt:detectlanguage', 'block_smartedu', $sample);
+
+        try {
+            $response = $this->block_smartedu_generate($prompt, true);
+        } catch (\Exception $e) {
+            return '';
+        }
+
+        $response = trim((string)$response);
+        if ($response === '') {
+            return '';
+        }
+
+        $response = preg_replace('/^```(?:json)?\s*/', '', $response);
+        $response = preg_replace('/\s*```$/', '', $response);
+
+        $data = json_decode($response, true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            return '';
+        }
+
+        $language = trim((string)($data['language'] ?? ''));
+        return $language;
+    }
+
+    /**
      * Parses a comma-separated list of AI models while preserving input order.
      *
      * @param string $ai_model The model string from plugin settings.
@@ -137,7 +177,7 @@ class content_generator {
     protected function block_smartedu_generate_with_google( $prompt, $format_json ) {
         $api_url = "https://generativelanguage.googleapis.com/v1beta/models/{$this->ai_model}:generateContent?key={$this->api_key}";
 
-        $data = [
+        $data = [            
             'contents' => 
                 [
                     'parts' => [

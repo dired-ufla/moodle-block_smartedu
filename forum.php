@@ -33,6 +33,7 @@ require_once(__DIR__ . '/../../config.php');
 $forumid = required_param('forumid', PARAM_INT);
 $forumtype = required_param('forumtype', PARAM_TEXT);
 $summary_type = required_param('summarytype', PARAM_TEXT);
+$replycontentlanguage = optional_param('replycontentlanguage', 0, PARAM_INT);
 
 $validsummarytypes = ['simple', 'detailed', 'none'];
 if (!in_array($summary_type, $validsummarytypes, true)) {
@@ -62,6 +63,7 @@ try {
         'forumid' => $forumid, 
         'forumtype' => $forumtype,
         'summarytype' => $summary_type,
+        'replycontentlanguage' => $replycontentlanguage,
     ]));
     
     $PAGE->set_title(get_string('pluginname', 'block_smartedu'));
@@ -77,10 +79,19 @@ try {
     $api_url = get_config('block_smartedu', 'apiurl');
     $enablecache = get_config('block_smartedu', 'enablecache');
 
-    if ($summary_type !== 'none') {
-        $cg = new content_generator($ai_provider, $ai_model, $api_url, $api_key, $enablecache);
+    $cg = new content_generator($ai_provider, $ai_model, $api_url, $api_key, $enablecache);
 
+    $contentlanguageaddon = '';
+    if ($replycontentlanguage) {
+        $detectedlanguage = $cg->block_smartedu_detect_language($json_discussions);
+        if ($detectedlanguage !== '') {
+            $contentlanguageaddon = get_string('prompt:replycontentlanguage', 'block_smartedu', $detectedlanguage) . "\n\n";
+        }
+    }
+
+    if ($summary_type !== 'none') {
         $prompt = get_string('prompt:forum', 'block_smartedu', $json_discussions);
+        $prompt = $contentlanguageaddon . $prompt;
         $response = $cg->block_smartedu_generate($prompt, true);
 
         $data = json_decode((string)($response ?? ''));

@@ -39,6 +39,7 @@ $summary_type = required_param('summarytype', PARAM_TEXT);
 $questions_number = required_param('nquestions', PARAM_INT);
 $generatestudyguide = required_param('generatestudyguide', PARAM_INT);
 $generatemindmap = required_param('generatemindmap', PARAM_INT);
+$replycontentlanguage = optional_param('replycontentlanguage', 0, PARAM_INT);
 
 $validsummarytypes = ['simple', 'detailed', 'none'];
 if (!in_array($summary_type, $validsummarytypes, true)) {
@@ -71,6 +72,7 @@ $PAGE->set_url(new moodle_url('/blocks/smartedu/results.php', [
     'nquestions' => $questions_number,
     'generatestudyguide' => $generatestudyguide,
     'generatemindmap' => $generatemindmap,
+    'replycontentlanguage' => $replycontentlanguage,
 ]));
 
 $PAGE->set_title(get_string('pluginname', 'block_smartedu'));
@@ -146,6 +148,14 @@ try {
 
     $cg = new content_generator($ai_provider, $ai_model, $api_url, $api_key, $enablecache);
 
+    $contentlanguageaddon = '';
+    if ($replycontentlanguage) {
+        $detectedlanguage = $cg->block_smartedu_detect_language($content);
+        if ($detectedlanguage !== '') {
+            $contentlanguageaddon = get_string('prompt:replycontentlanguage', 'block_smartedu', $detectedlanguage) . "\n\n";
+        }
+    }
+
     // Generate summary when enabled by summary type.
     if ($summary_type !== 'none') {
         if ($summary_type == 'detailed') {
@@ -153,6 +163,7 @@ try {
         } else {
             $prompt = get_string('prompt:simplesummary', 'block_smartedu', $content);
         }
+        $prompt = $contentlanguageaddon . $prompt;
 
         $response = $cg->block_smartedu_generate($prompt);
         $summary = trim((string)($response ?? ''));
@@ -165,6 +176,7 @@ try {
     // Generate study script.
     if ($generatestudyguide) {
         $prompt = get_string('prompt:studyscript', 'block_smartedu', $content);
+        $prompt = $contentlanguageaddon . $prompt;
         $response = $cg->block_smartedu_generate($prompt);
         $response = preg_replace('/```html\s*(.*?)\s*```/s', '$1', (string)($response ?? ''));
         $response = trim($response);
@@ -177,6 +189,7 @@ try {
 
     if ($generatemindmap) {
         $prompt = get_string('prompt:mindmap', 'block_smartedu', $content);
+        $prompt = $contentlanguageaddon . $prompt;
         $response = $cg->block_smartedu_generate($prompt, true);
 
         $mindmapdata = trim((string)($response ?? ''));
@@ -196,6 +209,7 @@ try {
         ];
 
         $prompt = get_string('prompt:quizz', 'block_smartedu', $params);
+        $prompt = $contentlanguageaddon . $prompt;
         $response = $cg->block_smartedu_generate($prompt, true);
 
         $data = json_decode((string)($response ?? ''));
